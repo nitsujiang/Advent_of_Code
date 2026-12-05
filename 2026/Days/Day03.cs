@@ -36,6 +36,32 @@ public class Day03
 
         Console.WriteLine($"Part 1: {numSquares}");
 
-        // Console.WriteLine($"Part 2: {dist2}");
+        numSquares = 0;
+        for (int i = 0; i < r; i++)
+        {
+            for (int j = 0; j < c; j++)
+            {
+                if (forest[i][j] == '.')
+                {
+                    continue;
+                }
+
+                for (int dr = 0; dr <= j; dr++)
+                {
+                    for (int dc = 1; dc <= c - 1 - j && dc <= r - 1 - i - dr; dc++)
+                    {
+                        if (
+                            forest[i + dr][j + dc] == '#'
+                            && forest[i + dc][j - dr] == '#'
+                            && forest[i + dr + dc][j + dc - dr] == '#'
+                        )
+                        {
+                            numSquares += 1;
+                        }
+                    }
+                }
+            }
+        }
+        Console.WriteLine($"Part 2: {numSquares}");
     }
 }
